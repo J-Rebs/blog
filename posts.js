@@ -22,7 +22,7 @@ window.BLOG_POSTS = [
     title: 'What’s Your Freeway Exit?',
     date: '2026-12-05',
     readTime: '4 min read',
-    tags: ['Ecco', 'AI', 'Gemini', 'Mistral', 'Performance'],
+    tags: ['Ecco', 'AI', 'Gemini', 'Mistral', 'Performance', 'Learning'],
     coverImage: 'assets/ecco-8gb-mac-before-after.jpg',
     coverAlt: 'Comparison diagram of running local Mistral on an 8 GB Apple M2 Mac before (system freeze from wired GPU RAM) and after tuning Ecco CLI (Ministral 3B text-only with CPU mmap, capped KV cache, and auto-unload)',
     coverCaption: 'Before vs. after tuning Ecco to run Mistral locally on an 8 GB Apple M2 Mac (diagram generated with Gemini).',
