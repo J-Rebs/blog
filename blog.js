@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
       blogModalTags.appendChild(tagBtn);
     });
 
-    if (post.coverImage) {
+    if (post.coverImage && !post.hideCoverInModal) {
       blogModalCoverImg.src = post.coverImage;
       blogModalCoverImg.alt = post.coverAlt || post.title;
       blogModalCoverImg.onclick = () => openLightbox(post.coverImage, post.coverAlt || post.title, post.coverCaption);
