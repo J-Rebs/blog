@@ -18,6 +18,95 @@
  */
 window.BLOG_POSTS = [
   {
+    slug: 'fog-on-the-horizon',
+    title: 'Fog on the Horizon',
+    date: '2026-12-11',
+    readTime: '5 min read',
+    tags: ['Andare', 'Ecco', 'AI', 'Mistral', 'Qwen', 'Architecture', 'Learning'],
+    coverImage: 'assets/andare-deterministic-java-legos.jpg',
+    coverAlt: 'Architecture diagram of Andare: Deterministic Java Legos Around Small Local LLMs running 100% locally on 8 GB Apple Silicon across 4 stages (AST Map and BM25, Route/Ground and Explore with Ministral 3B and LFM2.5-1.2B, Lego Normalizer and AST Splice with Qwen 3B, and Test and Scoped Heal with mvn test) plus Read-Only Helper Mode',
+    hideCoverInModal: true,
+    summary:
+      'Why local coding agents like Andare help you take a walk off the AI freeway, how deterministic Java legos and small models fit together, and what auditing this draft against the repo reveals.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text:
+          'I had drafted a blog post earlier this week, but I didn’t get around to publishing it. I think some of its ideas are outdated now, but I want to share them for the sake of showing the evolution of learning while coding with AI. We can learn so quickly now, but there is also truth to the idea that we’re zooming down a freeway through thick fog. We trust the navigation to get us to our destination, but we should also be honest: much of this is experimental.'
+      },
+      {
+        type: 'heading',
+        text: 'Going for a hike'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'You could drive to your neighbor’s house, but it would be excessive. Instead, you could take a walk. On that walk, you’d learn more about your surroundings while saving gas. A similar principle applies to coding. As I’ve worked on Ecco, I’ve realized it’s easy to burn through tokens fast. Powerful models like Gemini Carbon can accomplish a lot, but they can also consume a vast amount of tokens. One option is to use cheaper models; another is to handle some coding via a local agent. This is non-trivial, as local agents can struggle with context and hallucinations.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'However, like taking a walk, they also present an opportunity to learn more about your surroundings. If part of the goal when using AI is to gradually improve your own understanding while using it to navigate from point A to point B faster, local coding assistants form an important part of that feedback loop. We must occasionally look off the freeway, take a slower path, or make a detour to build our understanding while relying on navigation most of the time. That balance, combined with token costs, makes a local coding agent a compelling idea.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'A local agent can offer functions to explain how a repository works and prompt the user on how best to request edits. This leverages human intelligence while helping us understand a codebase. We can then loop back to the agent to apply those edits. I also theorize that this approach works better for compiled languages like Java, where more deterministic and dense codebase representations—such as Abstract Syntax Trees (ASTs)—and compile-time checks help us operate effectively within the limits of local models.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'To that end, I’ve started Andare, a local CLI to help you take a walk through your codebase and apply targeted edits. It’s still a work in progress. It successfully added a command to clear context in an Ecco session, but it still struggles with many tasks. I hope to keep refining it until I can iterate on Ecco almost entirely locally, relying on more powerful remote models only for "long-distance" freeway driving. You can find Andare here: [github.com/J-Rebs/andare](https://github.com/J-Rebs/andare).'
+      },
+      {
+        type: 'heading',
+        text: 'The scientific method and legos'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Andare has proved a tough nut to crack. I had thought that focusing a coding agent CLI on a single language with a strong compiler would make things straightforward, but it hasn’t worked out that way. Interestingly, models can plan decently well or write code decently well, but they struggle to do both simultaneously.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'One improvement over the past week has been building smaller, modular tools—like Lego bricks—that the model can compose. Another has been using a lightweight model rather than pure deterministic lookups to help navigate the AST during the planning phase. The goal is to eliminate as many failure modes as possible, making it easy for the model to select pre-validated blocks that are guaranteed to fit together, much like building with Lego.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Another interesting aspect of developing Andare is the need to test different model combinations to evaluate performance. In a sense, software engineering is shifting closer to an empirical scientific process where we test hypotheses. In the past, we might have drawn up a plan and built a feature systematically. While that had elements of the scientific method, it felt much more like traditional construction. Now, coding is fast, but AI models are non-deterministic and rapidly evolving. These factors allow us to iterate quickly, test different approaches, and benchmark them against specific tasks—a fundamental mindset shift for a software engineer.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Additionally, the ideal toolset for a developer-scientist is far from settled. Antigravity is a powerful IDE, but I burn through credits very quickly. This week, I have partially switched over to Mistral’s local coding assistant, Vibe. This workflow has worked well and helps conserve my Antigravity credits for tasks like blog updates. I suspect—though I haven’t fully confirmed—that Gemini models and Antigravity tooling are particularly effective for front-end tasks, though that is mostly an intuitive hunch.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Finally, I am exploring ways to track and digest my weekly progress because AI enables such rapid development. I use Gemini to audit my blog posts against the changelog and suggest edits. I also try to generate more diagrams that can encode information in a way I can digest.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'I am still working on making Andare broadly useful. In recent testing, combining Ministral-3-3B for planning with Qwen2.5-Coder-3B for code generation has yielded the best results. However, the combination has still not fully produced the desired outcome on the test prompt. I’ll keep iterating.'
+      },
+      {
+        type: 'callout',
+        title: 'Changelog Audit (Dec 11)',
+        text:
+          'Auditing this draft against `andare`’s `docs/changelog.md` shows how quickly the design sharpened: **Stage 1** (`JavaAstRepoMapper`) is purely deterministic JDK 21 `JavacTask` + Okapi BM25 (`0` LLM tokens, `< 50 ms`), while `MiniModelExplorer` (`LFM2.5-1.2B`) handles the lightweight symbol-extraction pre-pass inside **Stage 2** alongside `Ministral-3-3B` routing (`PlanVerifier` + `JarIndex`). The **Lego** layer (`JavaCodeNormalizer` + `JavaAstSplicer`) evolved into deterministic Java transforms wrapped *around* the 3B models—rescuing multi-line text blocks, adding missing JDK imports, extracting single members from whole-class replicas, and running an in-memory `javac` gate before `[y/N]`—rather than tools the model composes itself. On 8 GB Apple Silicon, `Ministral-3-3B` (route) + `Qwen2.5-Coder-3B` (splice) remains the strongest pairing; `LFM3-1.7B` is fast (`53–64 tok/s`) for routing but still hits semantic limits on full splices, and `Mellum 2.1` (`12B-A2.5B`, ~6.55 GB) is configured as the 16 GB+ coder preset.'
+      },
+      {
+        type: 'image',
+        src: 'assets/andare-deterministic-java-legos.jpg',
+        alt: 'Architecture diagram of Andare: Deterministic Java Legos Around Small Local LLMs running 100% locally on 8 GB Apple Silicon across 4 stages (AST Map and BM25, Route/Ground and Explore with Ministral 3B and LFM2.5-1.2B, Lego Normalizer and AST Splice with Qwen 3B, and Test and Scoped Heal with mvn test) plus Read-Only Helper Mode',
+        caption: 'Andare’s 4-stage deterministic Java pipeline around small local LLMs on 8 GB Apple Silicon, plus Read-Only Helper Mode (`/explain`, `/overview`).'
+      }
+    ]
+  },
+  {
     slug: 'the-fog-of-thought',
     title: 'The Fog of Thought',
     date: '2026-12-06',
