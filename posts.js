@@ -18,8 +18,8 @@
  */
 window.BLOG_POSTS = [
   {
-    slug: 'fog-on-the-horizon',
-    title: 'Fog on the Horizon',
+    slug: 'walking-in-the-fog',
+    title: 'Walking in the Fog',
     date: '2026-12-11',
     readTime: '5 min read',
     tags: ['Andare', 'Ecco', 'AI', 'Mistral', 'Qwen', 'Architecture', 'Learning'],
@@ -27,7 +27,7 @@ window.BLOG_POSTS = [
     coverAlt: 'Architecture diagram of Andare: Deterministic Java Legos Around Small Local LLMs running 100% locally on 8 GB Apple Silicon across 4 stages (AST Map and BM25, Route/Ground and Explore with Ministral 3B and LFM2.5-1.2B, Lego Normalizer and AST Splice with Qwen 3B, and Test and Scoped Heal with mvn test) plus Read-Only Helper Mode',
     hideCoverInModal: true,
     summary:
-      'Why local coding agents like Andare help you take a walk off the AI freeway, how deterministic Java legos and small models fit together, and what auditing this draft against the repo reveals.',
+      'Why local coding agents like Andare help you take a walk off the AI freeway, and how deterministic Java Legos and small models fit together.',
     blocks: [
       {
         type: 'paragraph',
