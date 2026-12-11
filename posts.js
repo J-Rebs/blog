@@ -36,7 +36,7 @@ window.BLOG_POSTS = [
       },
       {
         type: 'heading',
-        text: 'Going for a hike'
+        text: 'Going for a walk'
       },
       {
         type: 'paragraph',
@@ -60,7 +60,7 @@ window.BLOG_POSTS = [
       },
       {
         type: 'heading',
-        text: 'The scientific method and legos'
+        text: 'The scientific method and Legos'
       },
       {
         type: 'paragraph',
