@@ -93,12 +93,6 @@ window.BLOG_POSTS = [
           'I am still working on making Andare broadly useful. In recent testing, combining Ministral-3-3B for planning with Qwen2.5-Coder-3B for code generation has yielded the best results. However, the combination has still not fully produced the desired outcome on the test prompt. I’ll keep iterating.'
       },
       {
-        type: 'callout',
-        title: 'Changelog Audit (Dec 11)',
-        text:
-          'Auditing this draft against `andare`’s `docs/changelog.md` shows how quickly the design sharpened: **Stage 1** (`JavaAstRepoMapper`) is purely deterministic JDK 21 `JavacTask` + Okapi BM25 (`0` LLM tokens, `< 50 ms`), while `MiniModelExplorer` (`LFM2.5-1.2B`) handles the lightweight symbol-extraction pre-pass inside **Stage 2** alongside `Ministral-3-3B` routing (`PlanVerifier` + `JarIndex`). The **Lego** layer (`JavaCodeNormalizer` + `JavaAstSplicer`) evolved into deterministic Java transforms wrapped *around* the 3B models—rescuing multi-line text blocks, adding missing JDK imports, extracting single members from whole-class replicas, and running an in-memory `javac` gate before `[y/N]`—rather than tools the model composes itself. On 8 GB Apple Silicon, `Ministral-3-3B` (route) + `Qwen2.5-Coder-3B` (splice) remains the strongest pairing; `LFM3-1.7B` is fast (`53–64 tok/s`) for routing but still hits semantic limits on full splices, and `Mellum 2.1` (`12B-A2.5B`, ~6.55 GB) is configured as the 16 GB+ coder preset.'
-      },
-      {
         type: 'image',
         src: 'assets/andare-deterministic-java-legos.jpg',
         alt: 'Architecture diagram of Andare: Deterministic Java Legos Around Small Local LLMs running 100% locally on 8 GB Apple Silicon across 4 stages (AST Map and BM25, Route/Ground and Explore with Ministral 3B and LFM2.5-1.2B, Lego Normalizer and AST Splice with Qwen 3B, and Test and Scoped Heal with mvn test) plus Read-Only Helper Mode',
