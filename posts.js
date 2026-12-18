@@ -84,7 +84,7 @@ window.BLOG_POSTS = [
       },
       {
         type: 'video',
-        src: 'assets/ecco-v2-demo-2026-12-18.mp4',
+        src: 'assets/ecco-v2-demo-2026-12-18.mp4?v=720p',
         mimeType: 'video/mp4',
         alt: 'Screen recording demo of Ecco v2 native macOS Swift desktop app running locally with Liquid AI LFM3-Omni-2B on an 8 GB MacBook Air',
         caption: 'Ecco v2 running locally on an 8 GB Apple Silicon MacBook Air with Liquid AI’s LFM3-Omni-2B and native Apple MapKit integration.'
