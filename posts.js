@@ -10,6 +10,7 @@
  *   - { type: 'heading', text: 'Section Heading' }
  *   - { type: 'paragraph', text: 'Supports **bold**, `inline code`, and [links](https://...).' }
  *   - { type: 'image', src: 'assets/example.png', alt: 'Alt text', caption: 'Optional caption' }
+ *   - { type: 'video', src: 'assets/demo.mp4', mimeType: 'video/mp4', alt: 'Alt text', caption: 'Optional caption' }
  *   - { type: 'code', language: 'java', filename: 'Service.java', code: '...' }
  *   - { type: 'list', ordered: false, items: ['First **item**', 'Second `item`'] }
  *   - { type: 'callout', title: 'Key Takeaway', text: 'Highlighted note...' }
@@ -17,6 +18,79 @@
  * ============================================================================
  */
 window.BLOG_POSTS = [
+  {
+    slug: 'state-the-destination-not-the-turns',
+    title: 'State the Destination, Not the Turns',
+    date: '2026-12-18',
+    readTime: '4 min read',
+    tags: ['Andare', 'Ecco', 'AI', 'Liquid AI', 'Swift', 'MCP', 'Architecture', 'Learning'],
+    coverImage: 'assets/andare-v1-to-v2-architecture.webp',
+    coverAlt: 'Architecture diagram comparing Andare v1 (Java 21 AST splicer) to Andare v2 (dual-layer Python stdlib toolkit with zero-LLM deterministic MCP tools and local Ministral 3B CLI plan executor)',
+    hideCoverInModal: true,
+    summary:
+      'Why stating the end goal beats micromanaging AI implementation paths, what a real-world audit of /compact vs. Andare MCP revealed, and a local Swift rebuild of Ecco powered by Liquid AI’s LFM3-Omni-2B.',
+    blocks: [
+      {
+        type: 'paragraph',
+        text:
+          'Earlier in this blog series, I outlined how using AI can be akin to using a navigation app. However, the way I was using it to help with coding was not like using navigation efficiently. I used AI to determine the path from point A to B, but I kept insisting it take road X and then turn onto road Y. In the same way that forcing a nav app onto a specific route can be inefficient until you know the roads better yourself, I was forcing the AI down an inefficient path. To be concrete: it’s better to state your end goal rather than dictate a specific route when coding with AI.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'The gains from doing so have been large. Rather than specifying every detail of how Andare should work, I stepped back, shared a general hunch that small local models could help cut token spend, and let Gemini Neon in Antigravity define more of the architecture. I also realized Andare didn’t need to be purely standalone. It still has an independent CLI mode—including a local plan executor where a remote model can hand off multi-step work to a local 3B model—but the bigger everyday win turned out to be hooking Andare into Antigravity as a set of MCP tools.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'In practice, the active MCP layer evolved into fast, deterministic tools (zero local LLM calls) for mapping files, reading targeted symbols, and filtering verbose logs, while local model delegation stays available for self-contained execution plans.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Further review of my chat history and experimentation showed that beyond Andare the biggest gains were from simply following better practices for agentic coding. For example, just using `/compact` in a chat yielded relatively larger gains than using Andare.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'A big part of this is being willing to treat the goal as the objective function and not my own desire for a unique solution. This can feel discouraging at first, but it ultimately lets you build much more (see the Ecco rebuild below).'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'The diagrams below summarize the architectural changes along with estimated past-week token savings. Note that I’m trusting Antigravity to audit its own logs and produce accurate outputs here, so I’d put my own confidence in the exact numbers at around 50/50. That said, I did the Ecco work below after these updates and haven’t run out of tokens—though, to be fair, I also coded on fewer days this week.'
+      },
+      {
+        type: 'image',
+        src: 'assets/andare-v1-to-v2-architecture.webp',
+        alt: 'Architecture diagram comparing Andare v1 (78 Java files, 13.1k LOC, 4-stage JavacTask AST splicer) to Andare v2 (pure Python stdlib split into Layer 1 zero-LLM deterministic MCP tools and Layer 2 local Ollama Ministral 3B CLI plan executor)',
+        caption: 'Andare’s reset from 13,060 lines of Java to a dual-layer pure Python stdlib toolkit: zero-LLM deterministic MCP tools alongside a standalone local 3B plan executor.'
+      },
+      {
+        type: 'image',
+        src: 'assets/andare-real-world-token-savings.webp',
+        alt: 'Two-panel chart showing real-world Antigravity input token savings across 9 live sessions (Dec 14–16): per-session stacked bars comparing /compact vs. Andare MCP, and 1-week budget rollup showing 76.9M used, 32.2M avoided by /compact, and 9.5M avoided by Andare MCP out of 118.7M counterfactual input tokens',
+        caption: 'Real-world input token audit across 9 live Antigravity sessions (Dec 14–16), comparing /compact resets against Andare MCP.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Thinking more in terms of end goals has also pushed me toward more ambitious projects. Ecco was completely rebuilt this week as a native macOS Swift desktop app powered by Liquid AI’s `LFM3-Omni-2B`. Its AI—text, voice, and vision—runs fully locally on my Mac with no Ollama setup required, while tapping into native Apple frameworks like `MapKit` for trips and places.'
+      },
+      {
+        type: 'paragraph',
+        text:
+          'Below is a demo of Ecco (see [github.com/J-Rebs/ecco](https://github.com/J-Rebs/ecco)) running on my MacBook Air with 8 GB of RAM. It makes some mistakes, but it is also usable and an interesting study in local models for a daily assistant.'
+      },
+      {
+        type: 'video',
+        src: 'assets/ecco-v2-demo-2026-12-18.mp4',
+        mimeType: 'video/mp4',
+        alt: 'Screen recording demo of Ecco v2 native macOS Swift desktop app running locally with Liquid AI LFM3-Omni-2B on an 8 GB MacBook Air',
+        caption: 'Ecco v2 running locally on an 8 GB Apple Silicon MacBook Air with Liquid AI’s LFM3-Omni-2B and native Apple MapKit integration.'
+      }
+    ]
+  },
   {
     slug: 'walking-in-the-fog',
     title: 'Walking in the Fog',

@@ -287,6 +287,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return fig;
       }
+      case 'video': {
+        if (!isSafeUrl(block.src)) return null;
+        const fig = document.createElement('figure');
+        fig.className = 'blog-figure blog-video-figure';
+        const video = document.createElement('video');
+        video.className = 'blog-video';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        if (block.poster && isSafeUrl(block.poster)) {
+          video.poster = block.poster;
+        }
+        video.setAttribute('aria-label', block.alt || block.caption || 'Embedded video');
+        const source = document.createElement('source');
+        source.src = block.src;
+        source.type = block.mimeType || 'video/mp4';
+        video.appendChild(source);
+        video.appendChild(document.createTextNode('Your browser does not support embedded video.'));
+        fig.appendChild(video);
+        if (block.caption) {
+          const cap = document.createElement('figcaption');
+          cap.textContent = block.caption;
+          fig.appendChild(cap);
+        }
+        return fig;
+      }
       case 'list': {
         const listEl = document.createElement(block.ordered ? 'ol' : 'ul');
         listEl.className = `blog-body-list${block.ordered ? ' ordered' : ''}`;
@@ -361,10 +387,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const pauseModalMedia = () => {
+    if (!blogModalBody) return;
+    blogModalBody.querySelectorAll('video').forEach((v) => v.pause());
+  };
+
   const openPostModal = (slug, updateHash = true) => {
     const postIndex = posts.findIndex((p) => p.slug === slug);
     if (postIndex === -1) return;
 
+    pauseModalMedia();
     const post = posts[postIndex];
     lastFocusedEl = document.activeElement;
 
@@ -445,6 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const closePostModal = () => {
     if (blogModal.hidden) return;
+    pauseModalMedia();
     closeLightbox();
     blogModal.hidden = true;
     document.body.style.overflow = '';
